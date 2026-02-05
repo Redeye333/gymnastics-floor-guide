@@ -423,6 +423,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Exceptional Results */}
+      <section className="section" id="results">
+        <div className="content-wrapper">
+          <div className="section-header">
+            <h2>🏆 Exceptional Results</h2>
+          </div>
+          <div style={{ textAlign: 'center', maxWidth: '500px', margin: '0 auto' }}>
+            <img 
+              src="/images/exceptional-results.jpg" 
+              alt="An example of exceptional results - young gymnast with trophy at Charity Challenge Cup"
+              style={{ width: '100%', borderRadius: '16px', boxShadow: '0 8px 32px rgba(128, 0, 128, 0.2)' }}
+            />
+            <p style={{ marginTop: '16px', fontStyle: 'italic', color: '#6b21a8', fontWeight: '600', fontSize: '1.1rem' }}>
+              An example of exceptional results ✨
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer>
         <p>
