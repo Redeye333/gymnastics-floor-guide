@@ -1,0 +1,375 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --purple-dark: #5B2C8E;
+  --purple: #7C3AED;
+  --purple-light: #A78BFA;
+  --pink: #EC4899;
+  --pink-light: #F9A8D4;
+  --gold: #F59E0B;
+  --gold-light: #FCD34D;
+  --bg: #FDF8FF;
+  --text: #1F1235;
+  --text-light: #6B5B7B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 50%, var(--pink) 100%);
+  color: white;
+  text-align: center;
+  padding: 80px 20px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '✨';
+  position: absolute;
+  font-size: 120px;
+  top: 10px;
+  left: 10%;
+  opacity: 0.15;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.hero::after {
+  content: '⭐';
+  position: absolute;
+  font-size: 80px;
+  bottom: 20px;
+  right: 15%;
+  opacity: 0.15;
+  animation: sparkle 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.15; }
+  50% { transform: scale(1.2) rotate(15deg); opacity: 0.3; }
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero p {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+.hero .subtitle {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 6px 20px;
+  border-radius: 50px;
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  backdrop-filter: blur(4px);
+}
+
+/* Nav */
+nav {
+  background: white;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(91,44,142,0.1);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--purple);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+nav a:hover {
+  background: var(--purple);
+  color: white;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Section */
+.section {
+  padding: 60px 0;
+}
+
+.section:nth-child(even) {
+  background: white;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  color: var(--purple-dark);
+  margin-bottom: 8px;
+}
+
+.section-header .emoji {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section-header p {
+  color: var(--text-light);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(91,44,142,0.08);
+  border: 1px solid rgba(124,58,237,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(91,44,142,0.12);
+}
+
+.card h3 {
+  color: var(--purple);
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.card ul li {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.card ul li::marker {
+  color: var(--gold);
+}
+
+/* Tips */
+.tip-box {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.tip-box strong {
+  color: var(--gold);
+}
+
+.pro-tip {
+  background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+  border-left: 4px solid var(--purple);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.pro-tip strong {
+  color: var(--purple);
+}
+
+/* Image Card */
+.img-card {
+  text-align: center;
+  margin: 32px 0;
+}
+
+.img-card img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(91,44,142,0.15);
+  border: 3px solid rgba(124,58,237,0.1);
+}
+
+.img-card .caption {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Grid */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  padding: 10px 0 10px 36px;
+  position: relative;
+  border-bottom: 1px solid rgba(124,58,237,0.06);
+}
+
+.checklist li::before {
+  content: '✅';
+  position: absolute;
+  left: 0;
+  top: 10px;
+}
+
+/* Music Table */
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.music-item {
+  background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(124,58,237,0.1);
+}
+
+.music-item .genre {
+  font-weight: 700;
+  color: var(--purple);
+  font-size: 1.1rem;
+}
+
+.music-item .desc {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* Score Breakdown */
+.score-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.score-label {
+  min-width: 140px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.score-track {
+  flex: 1;
+  background: #EDE9FE;
+  border-radius: 8px;
+  height: 24px;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* Footer */
+footer {
+  background: var(--purple-dark);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer p {
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+footer .heart {
+  color: var(--pink);
+}
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .card, .img-card, .tip-box, .pro-tip {
+    animation: fadeInUp 0.5s ease-out both;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
